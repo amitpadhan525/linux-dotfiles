@@ -14,14 +14,14 @@ for f in /sys/class/hwmon/hwmon*/name; do
             celsius=$((raw / 1000))
 
             if (( celsius >= 80 )); then
-                icon=""; color="#ffb86c" temp_class="hot"
+                icon=""; color="#ffffff" temp_class="hot"
             elif (( celsius >= 55 )); then
-                icon=""; color="#8be9fd" temp_class="warm"
+                icon=""; color="#d4d4d4" temp_class="warm"
             else
-                icon=""; color="#50fa7b" temp_class="cool"
+                icon=""; color="#a3a3a3" temp_class="cool"
             fi
 
-            tooltip="<span color='#89b4fa'>${icon} CPU Temp: </span><span color='${color}'>${celsius}°C</span>"
+            tooltip="<span color='#a3a3a3'>${icon} CPU Temp: </span><span color='${color}'>${celsius}°C</span>"
             printf '{"text":"%s %s°C","class":"%s","tooltip":"%s"}\n' \
                 "$icon" "$celsius" "$temp_class" \
                 "$(printf '%s' "$tooltip" | sed 's/"/\\"/g')"

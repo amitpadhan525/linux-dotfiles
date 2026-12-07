@@ -1,0 +1,19 @@
+[colors]
+base = "#000000"
+mantle = "#070707"
+crust = "#000000"
+surface = "#141417"
+overlay = "#26262b"
+text = "#f4f4f5"
+subtext = "#a1a1aa"
+muted = "#71717a"
+accent = "#89b4fa"
+success = "#4ade80"
+warning = "#facc15"
+error = "#f87171"
+
+[terminal]
+palette = [
+    "#18181b", "#f87171", "#4ade80", "#facc15", "#60a5fa", "#c084fc", "#22d3ee", "#e4e4e7",
+    "#52525b", "#fca5a5", "#86efac", "#fde047", "#93c5fd", "#d8b4fe", "#67e8f9", "#ffffff",
+]

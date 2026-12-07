@@ -100,30 +100,13 @@ for app, sz in pairs(floating_sizes) do
 end
 
 -- ─────────────────────────────────────────────────────────────────────────────
--- LAYER RULES: GLASSMORPHIC BLUR FOR DUNST NOTIFICATIONS
+-- LAYER RULES: BLUR DISABLED
 -- ─────────────────────────────────────────────────────────────────────────────
-hl.layer_rule({ match = { namespace = "notifications" }, blur = true })
-hl.layer_rule({ match = { namespace = "notifications" }, ignore_alpha = 0.1 })
-hl.layer_rule({ match = { namespace = "mako" }, blur = true })
-hl.layer_rule({ match = { namespace = "mako" }, ignore_alpha = 0.1 })
-
--- ─────────────────────────────────────────────────────────────────────────────
--- LAYER RULES: GLASSMORPHIC BLUR FOR ROFI (App Menu / Clipboard / Dialogs)
--- ─────────────────────────────────────────────────────────────────────────────
-hl.layer_rule({ match = { namespace = "rofi" }, blur = true })
-hl.layer_rule({ match = { namespace = "rofi" }, ignore_alpha = 0.1 })
-
--- ─────────────────────────────────────────────────────────────────────────────
--- LAYER RULES: GLASSMORPHIC BLUR FOR WAYBAR
--- ─────────────────────────────────────────────────────────────────────────────
-hl.layer_rule({ match = { namespace = "waybar" }, blur = true })
-hl.layer_rule({ match = { namespace = "waybar" }, ignore_alpha = 0.5 })
-
--- ─────────────────────────────────────────────────────────────────────────────
--- LAYER RULES: GLASSMORPHIC BLUR FOR POWERMENU
--- ─────────────────────────────────────────────────────────────────────────────
-hl.layer_rule({ match = { namespace = "powermenu" }, blur = true })
-hl.layer_rule({ match = { namespace = "powermenu" }, ignore_alpha = 0.02 })
+hl.layer_rule({ match = { namespace = "notifications" }, blur = false })
+hl.layer_rule({ match = { namespace = "mako" }, blur = false })
+hl.layer_rule({ match = { namespace = "rofi" }, blur = false })
+hl.layer_rule({ match = { namespace = "waybar" }, blur = false })
+hl.layer_rule({ match = { namespace = "powermenu" }, blur = false })
 
 -- ─────────────────────────────────────────────────────────────────────────────
 -- HYPRLAND 0.56 WINDOW RULES ENHANCEMENTS

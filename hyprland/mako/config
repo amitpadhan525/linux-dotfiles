@@ -15,15 +15,15 @@ padding=16,20
 font=JetBrainsMono Nerd Font 10
 markup=1
 actions=1
-format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 12' foreground='#34d399'>󰂚 </span><span font_desc='JetBrainsMono Nerd Font ExtraBold 11' foreground='#ffffff'>%s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#a7f3d0'>%b</span>
+format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 12' foreground='#ffffff'>󰂚 </span><span font_desc='JetBrainsMono Nerd Font ExtraBold 11' foreground='#ffffff'>%s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#a3a3a3'>%b</span>
 
 # Glassmorphism & Colors (Translucent emerald glass)
-background-color=#020e0aa6
+background-color=#0a0a0aff
 text-color=#ffffff
-border-color=#34d39966
+border-color=#404040ff
 border-size=1
 border-radius=16
-progress-color=source #34d399
+progress-color=source #ffffff
 
 # Sound Notification (Soft Glass Chime)
 # on-notify=exec pw-play /home/amit/.config/hypr/sounds/notification.wav
@@ -35,6 +35,7 @@ icon-border-radius=12
 
 # History & Lifetime
 default-timeout=7000
+ignore-timeout=1
 max-history=50
 sort=-time
 
@@ -48,40 +49,73 @@ on-touch=dismiss
 on-button-left=invoke-default-action
 
 [urgency=low]
-background-color=#020e0aa6
-border-color=#34d39966
-format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 12' foreground='#89b4fa'>󰂚 </span><span font_desc='JetBrainsMono Nerd Font ExtraBold 11' foreground='#cdd6f4'>%s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#bac2de'>%b</span>
+background-color=#0a0a0aff
+border-color=#404040ff
+format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 12' foreground='#a3a3a3'>󰂚 </span><span font_desc='JetBrainsMono Nerd Font ExtraBold 11' foreground='#e5e5e5'>%s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#a3a3a3'>%b</span>
 default-timeout=5000
 
 [urgency=critical]
-background-color=#020e0abf
-border-color=#f87171cc
+background-color=#0a0a0aff
+border-color=#404040ff
 border-size=2
-format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 12' foreground='#f87171'>󰂛 </span><span font_desc='JetBrainsMono Nerd Font ExtraBold 11' foreground='#ffffff'>%s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#fca5a5'>%b</span>
+format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 12' foreground='#d4d4d4'>󰂛 </span><span font_desc='JetBrainsMono Nerd Font ExtraBold 11' foreground='#ffffff'>%s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#a3a3a3'>%b</span>
 default-timeout=15000
 
+# Override critical urgency styling for browser website notifications
+[app-name="Brave Origin"]
+background-color=#0a0a0aff
+border-color=#404040ff
+border-size=1
+default-timeout=7000
+ignore-timeout=1
+format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 12' foreground='#ffffff'>󰂚 </span><span font_desc='JetBrainsMono Nerd Font ExtraBold 11' foreground='#ffffff'>%s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#a3a3a3'>%b</span>
+
+[app-name="Brave"]
+background-color=#0a0a0aff
+border-color=#404040ff
+border-size=1
+default-timeout=7000
+ignore-timeout=1
+format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 12' foreground='#ffffff'>󰂚 </span><span font_desc='JetBrainsMono Nerd Font ExtraBold 11' foreground='#ffffff'>%s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#a3a3a3'>%b</span>
+
+[app-name="Google Chrome"]
+background-color=#0a0a0aff
+border-color=#404040ff
+border-size=1
+default-timeout=7000
+ignore-timeout=1
+format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 12' foreground='#ffffff'>󰂚 </span><span font_desc='JetBrainsMono Nerd Font ExtraBold 11' foreground='#ffffff'>%s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#a3a3a3'>%b</span>
+
+[app-name="Chromium"]
+background-color=#0a0a0aff
+border-color=#404040ff
+border-size=1
+default-timeout=7000
+ignore-timeout=1
+format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 12' foreground='#ffffff'>󰂚 </span><span font_desc='JetBrainsMono Nerd Font ExtraBold 11' foreground='#ffffff'>%s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#a3a3a3'>%b</span>
+
 [app-name=Bluetooth]
-background-color=#020e0aa6
-border-color=#34d39988
+background-color=#0a0a0aff
+border-color=#404040ff
 border-size=1
 default-timeout=45000
-format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 13' foreground='#34d399'>󰂯 %s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#ffffff'>%b</span>
+format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 13' foreground='#ffffff'>󰂯 %s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#ffffff'>%b</span>
 
 [app-name=blueman]
-background-color=#020e0aa6
-border-color=#34d39988
+background-color=#0a0a0aff
+border-color=#404040ff
 border-size=1
 default-timeout=45000
-format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 13' foreground='#34d399'>󰂯 %s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#ffffff'>%b</span>
+format=<b><span font_desc='JetBrainsMono Nerd Font ExtraBold 13' foreground='#ffffff'>󰂯 %s</span></b>\n<span font_desc='JetBrainsMono Nerd Font 10' foreground='#ffffff'>%b</span>
 
 [app-name=OSD]
 width=420
 height=90
 padding=16,20
-background-color=#020e0aa6
-border-color=#34d39966
+background-color=#0a0a0aff
+border-color=#404040ff
 border-size=1
 border-radius=16
 default-timeout=2500
 on-notify=none
-format=<b><span font_desc="JetBrainsMono Nerd Font Bold 12" foreground="#34d399">%s</span></b>\n<span font_desc="JetBrainsMono Nerd Font 12" foreground="#ffffff">%b</span>
+format=<b><span font_desc="JetBrainsMono Nerd Font Bold 12" foreground="#ffffff">%s</span></b>\n<span font_desc="JetBrainsMono Nerd Font 12" foreground="#ffffff">%b</span>

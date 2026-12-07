@@ -12,7 +12,6 @@
 }
 
 window {
-    transparency:     "real";
     background-color: @bg-base-solid;
     border:           1px solid;
     border-color:     @accent-soft;
@@ -73,8 +72,8 @@ element alternate.normal {
 }
 
 element selected.normal {
-    background-color: @accent;
-    text-color:       @selected-fg;
+    background-color: @accent-hover;
+    text-color:       @fg-main;
     border:           1px solid;
-    border-color:     @accent;
+    border-color:     #737373ff;
 }

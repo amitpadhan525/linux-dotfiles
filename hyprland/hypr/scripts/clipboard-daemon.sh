@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 
-# Prevent multiple duplicate watchers
-if pgrep -f "cliphist store" > /dev/null; then
-    exit 0
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Ensure the 24-hour auto-wipe daemon is running (single-instance locked internally)
+"$SCRIPT_DIR/cliphist-auto-wipe.sh" &
+
+# Watch standard clipboard (Ctrl+C / Copy) for text and images
+if ! pgrep -f "wl-paste --type text --watch cliphist store" >/dev/null 2>&1; then
+    wl-paste --type text --watch cliphist store &
 fi
 
-# Watch standard clipboard (Ctrl+C / Copy) for text only (avoids storing large PNGs in cliphist db)
-wl-paste --type text --watch cliphist store &
+if ! pgrep -f "wl-paste --type image --watch cliphist store" >/dev/null 2>&1; then
+    wl-paste --type image --watch cliphist store &
+fi
 
 # Primary selection (mouse selection) watching disabled to prevent clipboard history pollution
 # wl-paste --primary --type text --watch cliphist store &

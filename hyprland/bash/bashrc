@@ -27,6 +27,9 @@ alias metasploitable='qemu-system-x86_64 -enable-kvm -machine q35,accel=kvm -cpu
 alias kali='qemu-system-x86_64 -enable-kvm -machine q35,accel=kvm -cpu host -smp 4 -m 6G -device virtio-vga -display gtk -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd -drive file=$HOME/VMs/kali/kali.qcow2,format=qcow2,if=virtio -netdev user,id=internet -device virtio-net-pci,netdev=internet -netdev tap,id=lab,ifname=tap2,script=no,downscript=no -device virtio-net-pci,netdev=lab,mac=52:54:00:AA:00:12 -daemonize'
 alias win11="$HOME/Scripts/win11.sh"
 
+# CPU real time freq
+alias cpu-freq='watch -n 1 "grep \"cpu MHz\" /proc/cpuinfo"'   
+
 # CPU power managment 
 alias mode-get="powerprofilesctl get"
 alias mode-saver="powerprofilesctl set power-saver"

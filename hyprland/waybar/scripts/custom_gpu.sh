@@ -39,18 +39,18 @@ fi
 
 # Colors
 gpu_color=$(awk -v v="$busy" 'BEGIN {
-    if(v+0>=70) print "#f38ba8"; else if(v+0>=30) print "#f9e2af"; else print "#a6e3a1" }')
+    if(v+0>=70) print "#ffffff"; else if(v+0>=30) print "#d4d4d4"; else print "#a3a3a3" }')
 
 vram_pct=0
 [[ $t_mb -gt 0 ]] && vram_pct=$(( u_mb * 100 / t_mb ))
 
 vram_color=$(awk -v v="$vram_pct" 'BEGIN {
-    if(v+0>=80) print "#f38ba8"; else if(v+0>=50) print "#f9e2af"; else print "#a6e3a1" }')
+    if(v+0>=80) print "#ffffff"; else if(v+0>=50) print "#d4d4d4"; else print "#a3a3a3" }')
 
 # Build tooltip
-tooltip="<span color='#cba6f7'>󰢮 iGPU: </span><span color='${gpu_color}'>${busy}%</span>   <span color='#89b4fa'>󰘚 VRAM: </span><span color='${vram_color}'>${u_mb}/${t_mb} MB</span>"
+tooltip="<span color='#a3a3a3'>󰢮 iGPU: </span><span color='${gpu_color}'>${busy}%</span>   <span color='#a3a3a3'>󰘚 VRAM: </span><span color='${vram_color}'>${u_mb}/${t_mb} MB</span>"
 if [[ "$temp_str" != "N/A" ]]; then
-    tooltip+="   <span color='#f38ba8'> Temp: </span><span color='#cdd6f4'>${temp_str}</span>"
+    tooltip+="   <span color='#a3a3a3'> Temp: </span><span color='#ffffff'>${temp_str}</span>"
 fi
 
 printf '{"text":"%s%%","tooltip":"%s"}\n' \

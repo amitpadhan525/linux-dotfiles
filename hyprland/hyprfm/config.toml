@@ -13,12 +13,12 @@ transparency_enabled = false
 transparency_level = 0.0
 
 [bookmarks]
-paths = []
+paths = ["~/test"]
 
 [general]
 auto_refresh_icons = true
 builtin_terminal = false
-dark_theme = 'catppuccin-mocha'
+dark_theme = 'oled-black'
 dependency_startup_check = true
 font_family = ''
 hidden_last = true
@@ -31,7 +31,7 @@ single_click_opens_folders = false
 sort_ascending = true
 sort_by = 'modified'
 split_orientation = 'vertical'
-theme = 'catppuccin-mocha'
+theme = 'oled-black'
 
 [sidebar]
 auto_hide_width = 700
@@ -51,3 +51,9 @@ scrollback_lines = 10000
 [window]
 button_layout = ':minimize,maximize,close'
 show_controls = false
+
+[[context_menu.actions]]
+name = "Open in VS Code"
+command = "code %f"
+types = ["dir", "text/*"]   # "*", "dir", extension ("png"), or MIME ("image/*")
+shortcut = "Ctrl+E"

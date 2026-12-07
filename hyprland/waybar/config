@@ -37,17 +37,17 @@
     "clock": {
         "format": "  {:%I:%M %p}",
         "format-alt": "  {:%A, %d %m %Y}",
-        "tooltip-format": "<span color='#cba6f7'><big>{:%A, %d %B %Y}</big></span>\n<tt><small>{calendar}</small></tt>",
+        "tooltip-format": "<span color='#ffffff'><big>{:%A, %d %B %Y}</big></span>\n<tt><small>{calendar}</small></tt>",
         "calendar": {
             "mode": "month",
             "weeks-pos": "right",
             "on-scroll": 1,
             "format": {
-                "months": "<span color='#cba6f7'><b>{}</b></span>",
-                "days": "<span color='#cdd6f4'>{}</span>",
-                "weeks": "<span color='#6c7086'><b>W{:%V}</b></span>",
-                "weekdays": "<span color='#fde047'><b>{}</b></span>",
-                "today": "<span color='#34d399'><b><u>{}</u></b></span>"
+                "months": "<span color='#ffffff'><b>{}</b></span>",
+                "days": "<span color='#d4d4d4'>{}</span>",
+                "weeks": "<span color='#737373'><b>W{:%V}</b></span>",
+                "weekdays": "<span color='#a3a3a3'><b>{}</b></span>",
+                "today": "<span color='#ffffff'><b><u>{}</u></b></span>"
             }
         },
         "actions": {

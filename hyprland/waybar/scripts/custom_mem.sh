@@ -46,7 +46,7 @@ for i in "${!procs[@]}"; do
     rank=$((i + 1))
 
     if (( mb >= 500 )); then mb_color="$FAIL_HEX"
-    elif (( mb >= 150 )); then mb_color="#fde047"
+    elif (( mb >= 150 )); then mb_color="#d4d4d4"
     else mb_color="$ACCENT_HEX"; fi
 
     if (( mb >= 1000 )); then
@@ -60,15 +60,15 @@ for i in "${!procs[@]}"; do
     n=$(printf '%-12.12s' "$name")
     m=$(printf '%5s' "$mem_str")
 
-    entry="<span color='#6c7086'>${r}</span> <span color='#cdd6f4'>${n}</span> <span color='${mb_color}'>${m}</span>"
+    entry="<span color='#737373'>${r}</span> <span color='#e5e5e5'>${n}</span> <span color='${mb_color}'>${m}</span>"
     if (( i < 5 )); then left_lines+=("$entry"); else right_lines+=("$entry"); fi
 done
 
 # Compact header & divider
 hdr=$(printf '%-2s %-12s%5s' '#' 'PROC' 'MEM')
-col_header="<span color='#cba6f7'>${hdr}   ${hdr}</span>"
+col_header="<span color='#ffffff'>${hdr}   ${hdr}</span>"
 div=$(printf '%-2s %-12s%5s' '--' '------------' '-----')
-col_divider="<span color='#45475a'>${div}   ${div}</span>"
+col_divider="<span color='#525252'>${div}   ${div}</span>"
 
 rows=""
 for i in {0..4}; do
@@ -76,7 +76,7 @@ for i in {0..4}; do
 done
 
 # Tooltip — single clean line for RAM, ZRAM, and SWAP + processes table
-tooltip="<span color='#eba0ac'>RAM:</span> <span color='${ram_color}'>${used_gb}/${total_gb} GiB</span> <span color='#6c7086'>(${percentage}%)</span>, <span color='#eba0ac'>ZRAM:</span> <span color='#89b4fa'>${zr_used}/${zr_size}G</span>, <span color='#eba0ac'>SWAP:</span> <span color='#94e2d5'>${sw_used}/${sw_size}G</span>\n"
+tooltip="<span color='#a3a3a3'>RAM:</span> <span color='${ram_color}'>${used_gb}/${total_gb} GiB</span> <span color='#737373'>(${percentage}%)</span>, <span color='#a3a3a3'>ZRAM:</span> <span color='#ffffff'>${zr_used}/${zr_size}G</span>, <span color='#a3a3a3'>SWAP:</span> <span color='#d4d4d4'>${sw_used}/${sw_size}G</span>\n"
 tooltip+=" \n"
 tooltip+=" ${col_header}\n ${col_divider}\n${rows}"
 

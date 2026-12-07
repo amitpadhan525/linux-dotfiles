@@ -18,7 +18,6 @@ configuration {
 }
 
 window {
-    transparency:                "real";
     background-color:            @bg-base;
     border:                      1px solid;
     border-color:                @accent-mid;
@@ -39,7 +38,7 @@ mainbox {
 inputbar {
     background-color:            @bg-alt;
     border:                      1px solid;
-    border-color:                @accent;
+    border-color:                @accent-mid;
     border-radius:               10px;
     padding:                     10px 14px;
     spacing:                     10px;
@@ -93,9 +92,9 @@ element alternate.normal {
 }
 
 element selected.normal {
-    background-color:            @accent;
-    border-color:                @accent-two;
-    text-color:                  @selected-fg;
+    background-color:            @accent-hover;
+    border-color:                #737373ff;
+    text-color:                  @fg-main;
 }
 
 element-text {

@@ -69,10 +69,10 @@ if [ -n "$gpu_dev" ]; then
         gpu_color="$ACCENT_HEX"
     fi
 
-    gpu_info=", <span color='#eba0ac'>GPU:</span> <span color='${gpu_color}'>${gpu_busy}%</span>, <span color='#eba0ac'>VRAM:</span> <span color='#89b4fa'>${gpu_vram_u}/${gpu_vram_t} MB</span>"
+    gpu_info=", <span color='#a3a3a3'>GPU:</span> <span color='${gpu_color}'>${gpu_busy}%</span>, <span color='#a3a3a3'>VRAM:</span> <span color='#ffffff'>${gpu_vram_u}/${gpu_vram_t} MB</span>"
 fi
 
-tooltip="<span color='#eba0ac'>CPU:</span> <span color='${cpu_color}'>${cpu_usage}%</span>${gpu_info}"
+tooltip="<span color='#a3a3a3'>CPU:</span> <span color='${cpu_color}'>${cpu_usage}%</span>${gpu_info}"
 
 printf '{"text":"%s%%","class":"%s","tooltip":"%s"}\n' \
     "$cpu_usage" "$cpu_class" "${tooltip//\"/\\\"}"

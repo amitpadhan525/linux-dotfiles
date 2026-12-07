@@ -36,7 +36,7 @@ BG_HEX="${bg_color:-#020e0a}"
 FG_DIM_HEX="${secondary_text:-#a7f3d0}"
 FAIL_HEX="${fail_color:-#f87171}"
 
-CURRENT_COLOR_SIG="${ACCENT_HEX}_${BG_HEX}_${FG_DIM_HEX}_${FAIL_HEX}"
+CURRENT_COLOR_SIG="solidbw_v3_${ACCENT_HEX}_${BG_HEX}_${FG_DIM_HEX}_${FAIL_HEX}"
 CACHED_COLOR_SIG=$(cat "$COLOR_STAMP" 2>/dev/null || true)
 
 if [ ! -f "$THEME_FILE" ] || [ ! -f "$PASS_THEME_FILE" ] || [ "$CURRENT_COLOR_SIG" != "$CACHED_COLOR_SIG" ]; then
@@ -45,22 +45,21 @@ if [ ! -f "$THEME_FILE" ] || [ ! -f "$PASS_THEME_FILE" ] || [ "$CURRENT_COLOR_SI
 * {
     font:                "JetBrainsMono Nerd Font Bold 12";
 
-    bg-base:             ${BG_HEX}a6;
-    bg-alt:              #ffffff14;
+    bg-base:             #0a0a0aff;
+    bg-alt:              #161616ff;
     fg-main:             #ffffffff;
-    fg-dim:              ${FG_DIM_HEX}99;
-    accent:              ${ACCENT_HEX}ff;
-    accent-dim:          ${ACCENT_HEX}12;
-    accent-mid:          ${ACCENT_HEX}b3;
-    border-subtle:       ${ACCENT_HEX}33;
-    urgent:              ${FAIL_HEX}ff;
+    fg-dim:              #888888ff;
+    accent:              #ffffffff;
+    accent-dim:          #141414ff;
+    accent-mid:          #404040ff;
+    border-subtle:       #262626ff;
+    urgent:              #d4d4d4ff;
 
     background-color:    transparent;
     text-color:          @fg-main;
 }
 
 window {
-    transparency:        "real";
     background-color:    @bg-base;
     border:              1px solid;
     border-color:        @accent-mid;
@@ -79,7 +78,7 @@ mainbox {
 inputbar {
     background-color:    @bg-alt;
     border:              1px solid;
-    border-color:        @accent;
+    border-color:        @accent-mid;
     border-radius:       12px;
     padding:             12px 16px;
     spacing:             10px;
@@ -142,21 +141,21 @@ element alternate.normal {
 }
 
 element selected.normal {
-    background-color:    @accent;
-    border-color:        @accent;
-    text-color:          ${BG_HEX}f5;
+    background-color:    #262626ff;
+    border-color:        #737373ff;
+    text-color:          @fg-main;
 }
 
 element normal.urgent {
-    background-color:    ${FAIL_HEX}1a;
-    border-color:        ${FAIL_HEX}66;
+    background-color:    #1a1a1aff;
+    border-color:        #404040ff;
     text-color:          @urgent;
 }
 
 element selected.urgent {
-    background-color:    @urgent;
-    border-color:        @urgent;
-    text-color:          ${BG_HEX}f5;
+    background-color:    #333333ff;
+    border-color:        #888888ff;
+    text-color:          @fg-main;
 }
 
 element-icon {
@@ -180,21 +179,20 @@ ROFI_THEME
 * {
     font:                "JetBrainsMono Nerd Font Bold 12";
 
-    bg-base:             ${BG_HEX}a6;
-    bg-alt:              #ffffff14;
+    bg-base:             #0a0a0aff;
+    bg-alt:              #161616ff;
     fg-main:             #ffffffff;
-    fg-dim:              ${FG_DIM_HEX}99;
-    accent:              ${ACCENT_HEX}ff;
+    fg-dim:              #888888ff;
+    accent:              #ffffffff;
 
     background-color:    transparent;
     text-color:          @fg-main;
 }
 
 window {
-    transparency:        "real";
     background-color:    @bg-base;
     border:              1px solid;
-    border-color:        ${ACCENT_HEX}b3;
+    border-color:        #404040ff;
     border-radius:       22px;
     width:               520px;
     cursor:              "default";
@@ -210,7 +208,7 @@ mainbox {
 inputbar {
     background-color:    @bg-alt;
     border:              1px solid;
-    border-color:        @accent;
+    border-color:        #404040ff;
     border-radius:       12px;
     padding:             14px 16px;
     spacing:             12px;

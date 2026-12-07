@@ -24,26 +24,26 @@ window#waybar.daily {
     box-shadow: none;
 }
 
-/* Center capsule - Smooth Liquid Glass Body */
+/* Center capsule - Solid Opaque Monochrome */
 window#waybar.daily .modules-center {
-    background-color: alpha(@bg_color, 0.88);
-    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 0%, alpha(@check_color, 0.14) 100%);
-    border: 1px solid alpha(@accent, 0.45);
+    background-color: #080808;
+    background-image: none;
+    border: 1px solid #333333;
     border-radius: 22px;
     padding: 3px 10px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+    box-shadow: none;
 }
 
 /* ══════════════════════════════════════════════════════════
-   TOOLTIPS — Glossy Glass Tooltip
+   TOOLTIPS — Solid Opaque Tooltip
    ══════════════════════════════════════════════════════════ */
 
 tooltip {
-    background-color: alpha(@bg_color, 0.95);
-    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 0%, alpha(@check_color, 0.08) 100%);
-    border: 1px solid alpha(@accent, 0.55);
+    background-color: #0c0c0c;
+    background-image: none;
+    border: 1px solid #444444;
     border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    box-shadow: none;
     padding: 10px 4px;
 }
 
@@ -53,10 +53,10 @@ tooltip label {
     font-size: 13px;
     font-weight: bold;
     padding: 4px 18px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    text-shadow: none;
 }
 
-/* ── Common Module Glass Capsule Structure ── */
+/* ── Common Module Solid Capsule Structure ── */
 #network,
 #clock,
 #custom-temperature,
@@ -64,12 +64,13 @@ tooltip label {
 #custom-memory,
 #battery,
 #custom-recording {
-    background-color: alpha(@bg_color, 0.65);
-    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 0%, alpha(@check_color, 0.06) 100%);
-    border: 1px solid alpha(@accent, 0.25);
+    background-color: #121212;
+    background-image: none;
+    border: 1px solid #2e2e2e;
     border-radius: 14px;
     padding: 4px 14px;
     margin: 4px 3px;
+    box-shadow: none;
     transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -80,12 +81,12 @@ tooltip label {
 #custom-memory:hover,
 #battery:hover,
 #custom-recording:hover {
-    background-color: alpha(@bg_color, 0.85);
-    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 0%, alpha(@accent, 0.16) 100%);
-    border-color: alpha(@accent, 0.55);
+    background-color: #1e1e1e;
+    background-image: none;
+    border-color: #737373;
 }
 
-/* ── Unified Luminous Accent Colorway ── */
+/* ── Unified Monochrome Colorway ── */
 #network,
 #battery,
 #custom-cpu,
@@ -93,7 +94,7 @@ tooltip label {
 #custom-temperature,
 #clock {
     color: @accent_two;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    text-shadow: none;
 }
 
 #network:hover,
@@ -102,30 +103,31 @@ tooltip label {
 #custom-memory:hover,
 #custom-temperature:hover,
 #clock:hover {
-    background-color: alpha(@bg_color, 0.85);
-    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 0%, alpha(@accent, 0.16) 100%);
+    background-color: #1e1e1e;
+    background-image: none;
     color: @text_color;
 }
 
 /* ── Workspaces ── */
 #workspaces {
-    background-color: alpha(@bg_color, 0.65);
-    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 0%, alpha(@check_color, 0.06) 100%);
-    border: 1px solid alpha(@accent, 0.3);
+    background-color: #121212;
+    background-image: none;
+    border: 1px solid #2e2e2e;
+    box-shadow: none;
     margin: 4px 3px;
     padding: 2px 6px;
     border-radius: 14px;
     transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 #workspaces:hover {
-    background-color: alpha(@bg_color, 0.85);
-    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 0%, alpha(@accent, 0.16) 100%);
-    border-color: alpha(@accent, 0.55);
+    background-color: #1e1e1e;
+    background-image: none;
+    border-color: #737373;
 }
 #workspaces button {
     padding: 2px 10px;
     margin: 0 3px;
-    color: alpha(@secondary_text, 0.7);
+    color: #a3a3a3;
     background: transparent;
     border-radius: 10px;
     transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), padding 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -133,17 +135,17 @@ tooltip label {
     min-width: 24px;
 }
 #workspaces button:hover {
-    background-color: alpha(@accent, 0.2);
+    background-color: #2a2a2a;
     color: @text_color;
     padding: 2px 12px;
 }
 #workspaces button.active {
-    color: @bg_color;
-    background-color: @accent;
-    background-image: linear-gradient(to bottom, @accent_two 0%, @check_color 100%);
-    border: 1px solid alpha(@secondary_text, 0.9);
+    color: #0a0a0a;
+    background-color: #ffffff;
+    background-image: none;
+    border: 1px solid #ffffff;
     padding: 2px 18px;
-    box-shadow: 0 0 14px alpha(@accent, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+    box-shadow: none;
 }
 
 @keyframes ws-glow-daily {
@@ -161,8 +163,8 @@ tooltip label {
 #custom-temperature.hot,
 #custom-cpu.hot,
 #custom-memory.hot {
-    background-color: alpha(@fail_color, 0.2);
-    border-color: alpha(@fail_color, 0.4);
+    background-color: #262626;
+    border-color: #737373;
     color: @fail_color;
     animation-name: temp_blink;
     animation-duration: 1s;
@@ -172,40 +174,40 @@ tooltip label {
 }
 @keyframes temp_blink {
     to {
-        background-color: alpha(@fail_color, 0.45);
-        box-shadow: 0 0 10px alpha(@fail_color, 0.4);
+        background-color: #404040;
+        box-shadow: none;
     }
 }
 
 #battery.charging {
-    background-color: alpha(@check_color, 0.3);
+    background-color: #222222;
     color: @accent_two;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
-    border-color: alpha(@accent, 0.55);
+    text-shadow: none;
+    border-color: #737373;
 }
 #battery.warning {
-    background-color: rgba(245, 158, 11, 0.3);
-    border-color: rgba(245, 158, 11, 0.55);
-    color: #fde047;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    background-color: #2a2a2a;
+    border-color: #a3a3a3;
+    color: #e5e5e5;
+    text-shadow: none;
 }
 #battery.critical {
-    background-color: alpha(@fail_color, 0.35);
-    border-color: alpha(@fail_color, 0.6);
-    color: #fca5a5;
-    box-shadow: 0 0 8px alpha(@fail_color, 0.4);
+    background-color: #3a3a3a;
+    border-color: #ffffff;
+    color: #ffffff;
+    box-shadow: none;
     animation-name: blink;
     animation-duration: 0.5s;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
     animation-direction: alternate;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    text-shadow: none;
 }
 @keyframes blink {
     to {
-        background-color: alpha(@fail_color, 0.7);
-        color: @text_color;
-        box-shadow: 0 0 10px alpha(@fail_color, 0.6);
+        background-color: #ffffff;
+        color: #0a0a0a;
+        box-shadow: none;
     }
 }
 
@@ -215,8 +217,8 @@ tooltip label {
     animation-timing-function: linear;
     animation-iteration-count: infinite;
     animation-direction: alternate;
-    color: #f43f5e;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    color: #ffffff;
+    text-shadow: none;
 }
 #custom-recording.hidden {
     animation: none;
@@ -228,7 +230,7 @@ tooltip label {
 }
 @keyframes recording_blink {
     to {
-        background-color: rgba(244, 63, 94, 0.45);
-        box-shadow: 0 0 8px rgba(244, 63, 94, 0.75);
+        background-color: #3a3a3a;
+        box-shadow: none;
     }
 }

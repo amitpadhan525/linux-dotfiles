@@ -10,9 +10,9 @@ if [ -f "$COLORS_FILE" ]; then
     source "$COLORS_FILE"
 fi
 
-ACCENT_COLOR="${accent:-#34d399}"
-EMPTY_COLOR="${secondary_text:-#1e4438}"
-FAIL_COLOR="${fail_color:-#f87171}"
+ACCENT_COLOR="${accent:-#ffffff}"
+EMPTY_COLOR="#262626"
+FAIL_COLOR="#737373"
 
 case "$action" in
     volume_up)

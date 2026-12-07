@@ -1,30 +1,42 @@
+@import "colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @fg-main;
+}
 
 window {
-    border-radius: 12px;
-    background-color: #1e1e1e;
+    border-radius: 16px;
+    background-color: @bg-base;
+    border: 1px solid;
+    border-color: @accent-mid;
     padding: 20px;
 }
 
 entry {
-    background-color: #2b2b2b;
+    background-color: @bg-alt;
+    border: 1px solid;
+    border-color: @border-subtle;
     padding: 12px;
-    border-radius: 8px;
-    text-color: #ffffff;
+    border-radius: 10px;
+    text-color: @fg-main;
 }
 
 element {
     padding: 10px;
-    border-radius: 8px;
-    background-color: #1e1e1e;
-    text-color: #ffffff;
+    border-radius: 10px;
+    background-color: @accent-dim;
+    border: 1px solid;
+    border-color: @border-subtle;
+    text-color: @fg-main;
 }
 
-element selected {
-    background-color: #2d7dd2;
-    text-color: #ffffff;
+element selected.normal {
+    background-color: @accent-hover;
+    border-color: #737373ff;
+    text-color: @fg-main;
 }
 
 listview {
     spacing: 8px;
 }
-

@@ -17,10 +17,10 @@ local function get_dynamic_colors()
 end
 
 local dyn_colors = get_dynamic_colors()
-local accent_hex = dyn_colors.accent_hex or "34d399"
+local accent_hex = dyn_colors.accent_hex or "ffffff"
 
-local active_border = "rgba(" .. accent_hex .. "e6)"
-local inactive_border = "rgba(" .. accent_hex .. "20)"
+local active_border = "rgba(" .. accent_hex .. "ff)"
+local inactive_border = "rgba(3a3a3aff)"
 
 hl.config({
     general = {
@@ -39,19 +39,12 @@ hl.config({
         cm_enabled = false
     },
     decoration = {
-        rounding = 5,
+        rounding = 8,
         shadow = {
             enabled = false
         },
         blur = {
-            enabled = true,
-            size = 5,
-            passes = 1,
-            vibrancy = 0.1696,
-            new_optimizations = true,
-            xray = true,
-            popups = false,
-            ignore_opacity = true
+            enabled = false
         }
     },
     animations = {

@@ -1,334 +1,404 @@
 #!/usr/bin/env python3
-import gi
-gi.require_version('Gtk', '3.0')
-gi.require_version('GtkLayerShell', '0.1')
-from gi.repository import Gtk, Gdk, GtkLayerShell, GLib
-import sys
 import os
-import subprocess
 import re
+import subprocess
+import sys
 
-# 1. Parse system theme colors
+import gi
+
+gi.require_version("Gdk", "3.0")
+gi.require_version("Gtk", "3.0")
+gi.require_version("GtkLayerShell", "0.1")
+from gi.repository import Gtk, Gdk, GtkLayerShell, GLib
+
+
 def parse_colors():
+    """Load monochrome/theme palette from ~/.config/hypr/colors.sh."""
     colors = {
-        'accent': '#00ffb3',
-        'accent_two': '#a7f3d0',
-        'bg_color': '#010403',
-        'text_color': '#ffffff',
-        'secondary_text': '#e0fcf0',
-        'check_color': '#10b981',
-        'fail_color': '#f87171'
+        "accent": "#ffffff",
+        "accent_two": "#e5e5e5",
+        "bg_color": "#0a0a0a",
+        "text_color": "#ffffff",
+        "secondary_text": "#a3a3a3",
     }
+    colors_file = os.path.expanduser("~/.config/hypr/colors.sh")
     try:
-        colors_file = os.path.expanduser('~/.config/hypr/colors.sh')
         if os.path.exists(colors_file):
-            with open(colors_file, 'r') as f:
+            with open(colors_file, "r") as f:
                 for line in f:
                     m = re.match(r'^\s*([a-zA-Z0-9_]+)=[\'"]?([^\'"\s]+)[\'"]?', line)
                     if m:
                         colors[m.group(1)] = m.group(2)
-    except Exception as e:
-        print(f"Error parsing colors: {e}", file=sys.stderr)
+    except Exception as exc:
+        print(f"Error parsing colors: {exc}", file=sys.stderr)
     return colors
 
-colors = parse_colors()
 
-def hex_to_rgba(hex_str, alpha):
-    hex_str = hex_str.lstrip('#')
-    if len(hex_str) == 3:
-        hex_str = ''.join([c*2 for c in hex_str])
+def get_system_meta():
+    """Return compact battery and uptime summary without spawning subprocesses."""
+    parts = []
     try:
-        r = int(hex_str[0:2], 16)
-        g = int(hex_str[2:4], 16)
-        b = int(hex_str[4:6], 16)
-        return f"rgba({r}, {g}, {b}, {alpha})"
-    except Exception:
-        return f"rgba(0, 0, 0, {alpha})"
+        bat_dir = "/sys/class/power_supply/BAT0"
+        if os.path.isdir(bat_dir):
+            with open(os.path.join(bat_dir, "capacity"), "r") as f:
+                cap = f.read().strip()
+            with open(os.path.join(bat_dir, "status"), "r") as f:
+                status = f.read().strip()
+            bolt = " ⚡" if status == "Charging" else ""
+            parts.append(f"BAT {cap}%{bolt}")
+    except OSError:
+        pass
 
-# Set CSS colors dynamically
-accent = colors['accent']
-accent_two = colors['accent_two']
-bg_color = colors['bg_color']
-text_color = colors['text_color']
-accent_rgba_dim = hex_to_rgba(accent, 0.03)
-accent_rgba_subtle = hex_to_rgba(accent, 0.06)
-accent_rgba_hover = hex_to_rgba(accent, 0.15)
-accent_rgba_hover_top = hex_to_rgba(accent, 0.22)
-accent_rgba_glow = hex_to_rgba(accent, 0.35)
-accent_rgba_soft_glow = hex_to_rgba(accent, 0.15)
-accent_rgba_border = hex_to_rgba(accent, 0.32)
-accent_rgba_strong = hex_to_rgba(accent, 0.4)
-accent_rgba_icon = hex_to_rgba(accent, 0.55)
-accent_rgba_text_glow = hex_to_rgba(accent, 0.6)
-bg_rgba_fullscreen = "rgba(0, 0, 0, 0.05)" # Low alpha to trigger full-screen blur
-bg_rgba_dialog = hex_to_rgba(bg_color, 0.72)
-timer_border_color = hex_to_rgba(accent, 0.25)
-card_border_color = hex_to_rgba(accent, 0.15)
-accent_two_dim = hex_to_rgba(accent_two, 0.3)
-text_rgba_dim_footer = hex_to_rgba(text_color, 0.35)
+    try:
+        with open("/proc/uptime", "r") as f:
+            total_mins = int(float(f.read().split()[0]) // 60)
+        hours, mins = divmod(total_mins, 60)
+        up_str = f"{hours}h {mins:02d}m" if hours else f"{mins}m"
+        parts.append(f"UP {up_str}")
+    except OSError:
+        pass
+
+    return "  •  ".join(parts) if parts else "HYPRLAND SESSION"
+
+
+COLORS = parse_colors()
+BG = COLORS.get("bg_color", "#0a0a0a")
+FG = COLORS.get("text_color", "#ffffff")
+ACCENT = COLORS.get("accent", "#ffffff")
+SUB = COLORS.get("secondary_text", "#a3a3a3")
 
 CSS_TEMPLATE = f"""
 * {{
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Outfit', 'JetBrainsMono Nerd Font', sans-serif;
 }}
 
 .root-box {{
-    background-color: {bg_rgba_fullscreen};
-    transition: all 0.4s ease;
+    background-color: transparent;
 }}
 
 .powermenu-dialog {{
-    background-color: {bg_rgba_dialog};
-    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.005));
-    border: 1px solid {accent_rgba_border};
-    border-radius: 24px;
-    padding: 35px 50px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 35px {accent_rgba_soft_glow};
+    background-color: {BG};
+    border: 1px solid #363636;
+    border-radius: 20px;
+    padding: 26px 30px 22px 30px;
+    min-width: 560px;
 }}
 
-.powermenu-container {{
-    margin: 0px;
-}}
-
-.title-label {{
-    font-size: 28px;
+.header-title {{
+    font-size: 20px;
     font-weight: 800;
-    color: {text_color};
-    letter-spacing: 5px;
-    margin-bottom: 5px;
-    text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    color: {FG};
+    letter-spacing: 4px;
 }}
 
-.subtitle-label {{
-    font-size: 13px;
-    font-weight: 300;
-    color: {accent_two};
-    letter-spacing: 2px;
-    margin-bottom: 25px;
-    opacity: 0.8;
+.header-meta {{
+    font-family: 'JetBrainsMono Nerd Font', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #808080;
+    letter-spacing: 0.8px;
+    margin-top: 2px;
 }}
 
-.timer-box {{
-    background-color: {accent_rgba_dim};
-    background-image: linear-gradient(90deg, {accent_rgba_hover}, {accent_rgba_dim});
-    border: 1px solid {accent_rgba_strong};
-    border-radius: 30px;
-    padding: 10px 24px;
-    margin-bottom: 35px;
-    box-shadow: 0 0 20px {accent_rgba_soft_glow};
+.timer-pill {{
+    background-color: #141414;
+    background-image: none;
+    border: 1px solid #303030;
+    border-radius: 999px;
+    padding: 6px 14px;
+    color: {SUB};
+    box-shadow: none;
+    transition: all 0.15s ease;
 }}
 
-.timer-label {{
-    font-size: 15px;
-    font-weight: 500;
-    color: {accent_two};
-    letter-spacing: 2px;
+.timer-pill:hover,
+.timer-pill:focus {{
+    background-color: #1f1f1f;
+    border-color: #666666;
+    color: {FG};
 }}
 
-.timer-highlight {{
-    color: {accent};
-    font-weight: 800;
-    text-shadow: 0 0 10px {accent_rgba_text_glow};
+.timer-pill-label {{
+    font-family: 'JetBrainsMono Nerd Font', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: inherit;
 }}
 
-.cards-box {{
-    margin-bottom: 35px;
+.countdown-bar trough {{
+    min-height: 3px;
+    background-color: #1c1c1c;
+    border: none;
+    border-radius: 999px;
+}}
+
+.countdown-bar progress {{
+    min-height: 3px;
+    background-color: {ACCENT};
+    border: none;
+    border-radius: 999px;
+}}
+
+.countdown-bar.paused progress {{
+    background-color: #525252;
 }}
 
 .power-card {{
-    background-color: rgba(0, 0, 0, 0.45);
-    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.002));
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 25px 15px;
-    min-width: 110px;
-    min-height: 125px;
-    margin: 6px 0px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: #141414;
+    background-image: none;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 16px 18px;
+    min-width: 170px;
+    min-height: 108px;
+    box-shadow: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }}
 
-.power-card:hover {{
-    background-color: {accent_rgba_subtle};
-    background-image: linear-gradient(135deg, {accent_rgba_hover_top}, {accent_rgba_dim});
-    border-color: {accent};
-    box-shadow: 0 0 35px {accent_rgba_glow};
-    margin-top: 0px;
-    margin-bottom: 12px;
+.power-card:hover,
+.power-card:focus {{
+    background-color: {ACCENT};
+    border-color: {ACCENT};
 }}
 
 .card-icon {{
-    font-family: 'JetBrainsMono Nerd Font', 'Outfit';
-    font-size: 38px;
-    font-weight: bold;
-    color: {accent_rgba_icon};
-    margin-bottom: 12px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: 'JetBrainsMono Nerd Font';
+    font-size: 24px;
+    font-weight: 700;
+    color: {FG};
 }}
 
-.power-card:hover .card-icon {{
-    color: {accent};
-    font-size: 44px;
-    text-shadow: 0 0 25px {accent_rgba_glow};
+.power-card:hover .card-icon,
+.power-card:focus .card-icon {{
+    color: {BG};
 }}
 
-.card-label {{
-    font-size: 12px;
-    font-weight: 800;
-    color: rgba(255, 255, 255, 0.6);
-    letter-spacing: 1.5px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}}
-
-.power-card:hover .card-label {{
-    color: #ffffff;
-    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
-}}
-
-.card-hotkey {{
+.card-keycap {{
+    font-family: 'JetBrainsMono Nerd Font', monospace;
     font-size: 10px;
-    font-weight: 600;
-    color: {accent_two_dim};
-    margin-top: 6px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    font-weight: 800;
+    color: #999999;
+    background-color: #1f1f1f;
+    border: 1px solid #363636;
+    border-radius: 6px;
+    padding: 2px 7px;
 }}
 
-.power-card:hover .card-hotkey {{
-    color: {accent};
+.power-card:hover .card-keycap,
+.power-card:focus .card-keycap {{
+    color: {BG};
+    background-color: #e5e5e5;
+    border-color: #cccccc;
+}}
+
+.card-title {{
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: {FG};
+}}
+
+.power-card:hover .card-title,
+.power-card:focus .card-title {{
+    color: {BG};
+}}
+
+.card-subtitle {{
+    font-size: 11px;
+    font-weight: 500;
+    color: #737373;
+    margin-top: 2px;
+}}
+
+.power-card:hover .card-subtitle,
+.power-card:focus .card-subtitle {{
+    color: #404040;
 }}
 
 .footer-label {{
-    font-size: 12px;
-    font-weight: 300;
-    color: {text_rgba_dim_footer};
-    letter-spacing: 1.5px;
+    font-family: 'JetBrainsMono Nerd Font', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: #595959;
+    letter-spacing: 0.6px;
+    margin-top: 4px;
 }}
 """
+
 
 class PowerMenuWindow(Gtk.Window):
     def __init__(self):
         super().__init__(title="Power Menu")
         self.set_name("powermenu-window")
-        self.countdown_seconds = 30
+        self.total_seconds = 30
+        self.countdown_seconds = self.total_seconds
+        self.paused = False
         self.timer_id = None
 
-        # Wayland Layer Shell Initialization
         GtkLayerShell.init_for_window(self)
         GtkLayerShell.set_layer(self, GtkLayerShell.Layer.OVERLAY)
         GtkLayerShell.set_keyboard_mode(self, GtkLayerShell.KeyboardMode.EXCLUSIVE)
         GtkLayerShell.set_namespace(self, "powermenu")
 
-        # Fullscreen anchoring
-        GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.LEFT, True)
-        GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.RIGHT, True)
-        GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.TOP, True)
-        GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.BOTTOM, True)
+        for edge in (
+            GtkLayerShell.Edge.LEFT,
+            GtkLayerShell.Edge.RIGHT,
+            GtkLayerShell.Edge.TOP,
+            GtkLayerShell.Edge.BOTTOM,
+        ):
+            GtkLayerShell.set_anchor(self, edge, True)
 
-        # Build UI
         self.build_ui()
-
-        # Connect event handlers
         self.connect("key-press-event", self.on_key_press)
-        
-        # Start Countdown Timer
         self.start_timer()
 
     def build_ui(self):
-        # Root Event Box to catch background clicks
         root_eb = Gtk.EventBox()
         root_eb.get_style_context().add_class("root-box")
         root_eb.connect("button-press-event", self.on_bg_clicked)
         self.add(root_eb)
 
-        # Outer centering box
         outer_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         outer_box.set_valign(Gtk.Align.CENTER)
         outer_box.set_halign(Gtk.Align.CENTER)
         root_eb.add(outer_box)
 
-        # Dialog Box container (Compact centered panel)
-        dialog_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        dialog_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         dialog_box.get_style_context().add_class("powermenu-dialog")
         outer_box.pack_start(dialog_box, False, False, 0)
 
-        # Sub-container
-        container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        container.get_style_context().add_class("powermenu-container")
-        container.set_halign(Gtk.Align.CENTER)
-        dialog_box.pack_start(container, True, True, 0)
+        # Header row: title + meta on left, clickable pause/timer pill on right
+        header_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
+        dialog_box.pack_start(header_row, False, False, 0)
 
-        # Header Title
-        title_lbl = Gtk.Label(label="SYSTEM POWER MENU")
-        title_lbl.get_style_context().add_class("title-label")
-        container.pack_start(title_lbl, False, False, 0)
+        title_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        title_lbl = Gtk.Label(label="POWER")
+        title_lbl.set_halign(Gtk.Align.START)
+        title_lbl.get_style_context().add_class("header-title")
+        title_col.pack_start(title_lbl, False, False, 0)
 
-        # Header Subtitle
-        sub_lbl = Gtk.Label(label="Select an operation or let the system shut down")
-        sub_lbl.get_style_context().add_class("subtitle-label")
-        container.pack_start(sub_lbl, False, False, 0)
+        meta_lbl = Gtk.Label(label=get_system_meta())
+        meta_lbl.set_halign(Gtk.Align.START)
+        meta_lbl.get_style_context().add_class("header-meta")
+        title_col.pack_start(meta_lbl, False, False, 0)
+        header_row.pack_start(title_col, True, True, 0)
 
-        # Timer Indicator
-        self.timer_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        self.timer_box.get_style_context().add_class("timer-box")
-        self.timer_box.set_halign(Gtk.Align.CENTER)
-        
+        self.timer_btn = Gtk.Button()
+        self.timer_btn.set_relief(Gtk.ReliefStyle.NONE)
+        self.timer_btn.set_valign(Gtk.Align.CENTER)
+        self.timer_btn.get_style_context().add_class("timer-pill")
+        self.timer_btn.connect("clicked", lambda _w: self.toggle_pause())
+
         self.timer_lbl = Gtk.Label()
         self.timer_lbl.set_use_markup(True)
-        self.timer_lbl.get_style_context().add_class("timer-label")
-        self.update_timer_label()
-        
-        self.timer_box.pack_start(self.timer_lbl, True, True, 0)
-        container.pack_start(self.timer_box, False, False, 0)
+        self.timer_lbl.get_style_context().add_class("timer-pill-label")
+        self.timer_btn.add(self.timer_lbl)
+        header_row.pack_end(self.timer_btn, False, False, 0)
 
-        # Action Cards Box (Horizontal)
-        cards_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
-        cards_box.get_style_context().add_class("cards-box")
-        cards_box.set_halign(Gtk.Align.CENTER)
-        container.pack_start(cards_box, False, False, 0)
+        # Slim countdown progress bar
+        self.progress = Gtk.ProgressBar()
+        self.progress.get_style_context().add_class("countdown-bar")
+        self.progress.set_fraction(1.0)
+        dialog_box.pack_start(self.progress, False, False, 0)
 
-        # Actions definitions: (Icon, Label, Hotkey, Command, Callback)
+        self.update_timer_ui()
+
+        # 3x2 Bento Grid
+        grid = Gtk.Grid()
+        grid.set_row_spacing(12)
+        grid.set_column_spacing(12)
+        grid.set_column_homogeneous(True)
+        grid.set_row_homogeneous(True)
+        dialog_box.pack_start(grid, False, False, 0)
+
+        # (Icon, Title, Subtitle, Keycap, Callback)
         self.actions = [
-            ("", "SHUTDOWN", "S", "systemctl poweroff", self.action_shutdown),
-            ("", "REBOOT", "R", "systemctl reboot", self.action_reboot),
-            ("", "LOCK", "L", "hyprlock", self.action_lock),
-            ("󰍃", "LOGOUT", "E", "hyprctl dispatch exit 0", self.action_logout),
-            ("󰏤", "HIBERNATE", "H", "systemctl hibernate", self.action_hibernate),
-            ("", "CANCEL", "Esc", "", self.action_cancel)
+            ("", "SHUTDOWN", "Power off system", "S", self.action_shutdown),
+            ("", "REBOOT", "Restart system", "R", self.action_reboot),
+            ("", "LOCK", "Lock screen", "L", self.action_lock),
+            ("󰍃", "LOGOUT", "End session", "E", self.action_logout),
+            ("󰏤", "HIBERNATE", "Save to disk", "H", self.action_hibernate),
+            ("", "CANCEL", "Close menu", "ESC", self.action_cancel),
         ]
 
-        for icon, label, hotkey, cmd, callback in self.actions:
-            card_btn = Gtk.Button()
-            card_btn.get_style_context().add_class("power-card")
-            card_btn.set_relief(Gtk.ReliefStyle.NONE)
-            card_btn.connect("clicked", lambda w, cb=callback: cb())
+        self.card_buttons = []
+        for idx, (icon, label, subtitle, hotkey, callback) in enumerate(self.actions):
+            btn = self._build_card(icon, label, subtitle, hotkey, callback)
+            row, col = divmod(idx, 3)
+            grid.attach(btn, col, row, 1, 1)
+            self.card_buttons.append(btn)
 
-            # Card inner layout
-            card_inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-            card_inner.set_valign(Gtk.Align.CENTER)
-            card_inner.set_halign(Gtk.Align.CENTER)
+        # Focus Cancel or Shutdown? Focus Lock/first item cleanly without accidentally powering off on Enter
+        # Focusing Cancel by default makes accidental double-Enter safe, while hotkeys remain instant
+        self.card_buttons[-1].grab_focus()
 
-            icon_lbl = Gtk.Label(label=icon)
-            icon_lbl.get_style_context().add_class("card-icon")
-            card_inner.pack_start(icon_lbl, False, False, 0)
-
-            label_lbl = Gtk.Label(label=label)
-            label_lbl.get_style_context().add_class("card-label")
-            card_inner.pack_start(label_lbl, False, False, 0)
-
-            hotkey_lbl = Gtk.Label(label=f"[{hotkey}]" if hotkey != "Esc" else "[Esc]")
-            hotkey_lbl.get_style_context().add_class("card-hotkey")
-            card_inner.pack_start(hotkey_lbl, False, False, 0)
-
-            card_btn.add(card_inner)
-            cards_box.pack_start(card_btn, False, False, 0)
-
-        # Footer Label
-        footer_lbl = Gtk.Label(label="Use mouse or keyboard hotkeys to select • Press ESC to cancel")
+        footer_lbl = Gtk.Label(
+            label="Arrows / Tab navigate  •  Enter confirm  •  P pause timer  •  Esc cancel"
+        )
         footer_lbl.get_style_context().add_class("footer-label")
-        container.pack_start(footer_lbl, False, False, 0)
+        footer_lbl.set_halign(Gtk.Align.CENTER)
+        dialog_box.pack_start(footer_lbl, False, False, 0)
 
-    def update_timer_label(self):
-        markup = f"Shutting down automatically in <span foreground='#ffffff' weight='bold'>{self.countdown_seconds}s</span>"
-        self.timer_lbl.set_markup(markup)
+    def _build_card(self, icon, label, subtitle, hotkey, callback):
+        btn = Gtk.Button()
+        btn.get_style_context().add_class("power-card")
+        btn.set_relief(Gtk.ReliefStyle.NONE)
+        btn.connect("clicked", lambda _w, cb=callback: cb())
+
+        card_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        card_box.set_hexpand(True)
+        card_box.set_vexpand(True)
+
+        # Top row: icon left, keycap right
+        top_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        icon_lbl = Gtk.Label(label=icon)
+        icon_lbl.set_halign(Gtk.Align.START)
+        icon_lbl.set_valign(Gtk.Align.CENTER)
+        icon_lbl.get_style_context().add_class("card-icon")
+        top_row.pack_start(icon_lbl, False, False, 0)
+
+        key_lbl = Gtk.Label(label=hotkey)
+        key_lbl.set_halign(Gtk.Align.END)
+        key_lbl.set_valign(Gtk.Align.START)
+        key_lbl.get_style_context().add_class("card-keycap")
+        top_row.pack_end(key_lbl, False, False, 0)
+        card_box.pack_start(top_row, True, True, 0)
+
+        # Bottom stack: title + subtitle
+        text_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+        text_col.set_valign(Gtk.Align.END)
+        title_lbl = Gtk.Label(label=label)
+        title_lbl.set_halign(Gtk.Align.START)
+        title_lbl.get_style_context().add_class("card-title")
+        text_col.pack_start(title_lbl, False, False, 0)
+
+        sub_lbl = Gtk.Label(label=subtitle)
+        sub_lbl.set_halign(Gtk.Align.START)
+        sub_lbl.get_style_context().add_class("card-subtitle")
+        text_col.pack_start(sub_lbl, False, False, 0)
+        card_box.pack_end(text_col, False, False, 0)
+
+        btn.add(card_box)
+        return btn
+
+    def update_timer_ui(self):
+        ctx = self.progress.get_style_context()
+        if self.paused:
+            ctx.add_class("paused")
+            self.timer_lbl.set_markup(
+                f"PAUSED  <span foreground='#ffffff'>{self.countdown_seconds}s</span>  ▶"
+            )
+        else:
+            ctx.remove_class("paused")
+            self.timer_lbl.set_markup(
+                f"AUTO OFF  <span foreground='#ffffff'>{self.countdown_seconds}s</span>  ⏸"
+            )
+        self.progress.set_fraction(max(0.0, self.countdown_seconds / self.total_seconds))
+
+    def toggle_pause(self):
+        self.paused = not self.paused
+        self.update_timer_ui()
 
     def start_timer(self):
         if self.timer_id:
@@ -341,48 +411,52 @@ class PowerMenuWindow(Gtk.Window):
             self.timer_id = None
 
     def on_timer_tick(self):
+        if self.paused:
+            return True
         self.countdown_seconds -= 1
         if self.countdown_seconds <= 0:
-            self.timer_lbl.set_text("Shutting down now...")
+            self.progress.set_fraction(0.0)
+            self.timer_lbl.set_text("POWERING OFF...")
             self.action_shutdown()
             return False
-        
-        self.update_timer_label()
+        self.update_timer_ui()
         return True
 
     def on_bg_clicked(self, widget, event):
-        # Only click directly on the background eventbox triggers cancel
         if event.window == widget.get_window():
             self.action_cancel()
             return True
         return False
 
-    def on_key_press(self, widget, event):
-        keyval = event.keyval
-        keyname = Gdk.keyval_name(keyval)
-
-        if keyname == "Escape" or keyname in ["c", "C"]:
-            self.action_cancel()
+    def on_key_press(self, _widget, event):
+        keyname = Gdk.keyval_name(event.keyval)
+        key_map = {
+            "Escape": self.action_cancel,
+            "c": self.action_cancel,
+            "C": self.action_cancel,
+            "q": self.action_cancel,
+            "Q": self.action_cancel,
+            "s": self.action_shutdown,
+            "S": self.action_shutdown,
+            "r": self.action_reboot,
+            "R": self.action_reboot,
+            "l": self.action_lock,
+            "L": self.action_lock,
+            "e": self.action_logout,
+            "E": self.action_logout,
+            "o": self.action_logout,
+            "O": self.action_logout,
+            "h": self.action_hibernate,
+            "H": self.action_hibernate,
+            "p": self.toggle_pause,
+            "P": self.toggle_pause,
+        }
+        handler = key_map.get(keyname)
+        if handler:
+            handler()
             return True
-        elif keyname in ["s", "S"]:
-            self.action_shutdown()
-            return True
-        elif keyname in ["r", "R"]:
-            self.action_reboot()
-            return True
-        elif keyname in ["l", "L"]:
-            self.action_lock()
-            return True
-        elif keyname in ["e", "E", "o", "O"]:
-            self.action_logout()
-            return True
-        elif keyname in ["h", "H"]:
-            self.action_hibernate()
-            return True
-
         return False
 
-    # Actions Callbacks
     def action_shutdown(self):
         self.stop_timer()
         subprocess.run(["systemctl", "poweroff"])
@@ -395,7 +469,6 @@ class PowerMenuWindow(Gtk.Window):
 
     def action_lock(self):
         self.stop_timer()
-        # Lock in background and close menu
         subprocess.Popen(["hyprlock"])
         Gtk.main_quit()
 
@@ -413,21 +486,20 @@ class PowerMenuWindow(Gtk.Window):
         self.stop_timer()
         Gtk.main_quit()
 
+
 def main():
-    # Load custom styles
     style_provider = Gtk.CssProvider()
-    style_provider.load_from_data(CSS_TEMPLATE.encode('utf-8'))
+    style_provider.load_from_data(CSS_TEMPLATE.encode("utf-8"))
     Gtk.StyleContext.add_provider_for_screen(
         Gdk.Screen.get_default(),
         style_provider,
-        Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
     )
 
     win = PowerMenuWindow()
     win.show_all()
-    
-    # Run GTK main loop
     Gtk.main()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()

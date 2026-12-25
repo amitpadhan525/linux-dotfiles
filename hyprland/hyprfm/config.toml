@@ -7,13 +7,19 @@ anim_duration_fast = 100
 anim_duration_slow = 350
 animations_enabled = true
 radius_large = 12
-radius_medium = 8
-radius_small = 4
+radius_medium = 10
+radius_small = 7
 transparency_enabled = false
-transparency_level = 0.0
+transparency_level = 0.34999999999999998
 
 [bookmarks]
-paths = ["~/test"]
+paths = [ '~/test' ]
+
+[[context_menu.actions]]
+command = 'code %f'
+name = 'Open in VS Code'
+shortcut = 'Ctrl+E'
+types = [ 'dir', 'text/*' ]
 
 [general]
 auto_refresh_icons = true
@@ -21,9 +27,10 @@ builtin_terminal = false
 dark_theme = 'oled-black'
 dependency_startup_check = true
 font_family = ''
+grid_fixed_columns = false
 hidden_last = true
-icon_theme = 'Adwaita'
-light_theme = 'catppuccin-latte'
+icon_theme = 'AdwaitaLegacy'
+light_theme = 'monokai-pro'
 remember_sort_per_folder = true
 right_click_to_edit_path = true
 show_hidden = false
@@ -35,10 +42,11 @@ theme = 'oled-black'
 
 [sidebar]
 auto_hide_width = 700
+header = 'name'
 hidden_quick_access = []
 position = 'left'
 visible = true
-width = 250
+width = 210
 
 [terminal]
 cursor_blink = true
@@ -51,9 +59,3 @@ scrollback_lines = 10000
 [window]
 button_layout = ':minimize,maximize,close'
 show_controls = false
-
-[[context_menu.actions]]
-name = "Open in VS Code"
-command = "code %f"
-types = ["dir", "text/*"]   # "*", "dir", extension ("png"), or MIME ("image/*")
-shortcut = "Ctrl+E"

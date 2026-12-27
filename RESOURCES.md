@@ -1,6 +1,6 @@
-# 📦 Astraeus Resource Blueprint & Dependency Index
+# ◈ Graphite Resource Blueprint & Dependency Index
 
-This document outlines the complete software stack, background services, typographical layers, and utilities that power the **Astraeus** environment. Understanding these components is critical to maintaining high performance, visual stability, and system security.
+This document outlines the complete software stack, background services, typographical layers, and utilities that power the **Graphite** environment. Understanding these components is critical to maintaining high performance, visual stability, and system security.
 
 ---
 
@@ -8,7 +8,7 @@ This document outlines the complete software stack, background services, typogra
 
 These are the fundamental building blocks of the desktop environment, responsible for rendering windows, status indications, terminals, and notifications.
 
-| Component | Official Pacman Package | System Role in Astraeus |
+| Component | Official Pacman Package | System Role in Graphite |
 | :--- | :--- | :--- |
 | **Compositor** | `hyprland` | The core display engine—Wayland tiling window manager (v0.55.0+). |
 | **Status Bar** | `waybar` | The aesthetic status bar displaying workspaces, active modules, and dynamic media islands. |
@@ -26,7 +26,7 @@ These are the fundamental building blocks of the desktop environment, responsibl
 
 ## 🛠️ Utility & System Layer
 
-These utilities, background processes, and bridges give Astraeus its specialized capabilities—such as hardware scaling, region-based screenshots, sound control, and wireless orchestration.
+These utilities, background processes, and bridges give Graphite its specialized capabilities—such as hardware scaling, region-based screenshots, sound control, and wireless orchestration.
 
 ### 📸 Graphic & Capture Engine
 *   **`grim`**: Wayland screenshot utility which captures raw window buffers.
@@ -48,7 +48,7 @@ These utilities, background processes, and bridges give Astraeus its specialized
 
 ## 🔊 Audio Architecture
 
-Astraeus implements modern Wayland audio pipelines utilizing Pipewire for modern performance and lower latency compared to legacy PulseAudio engines.
+Graphite implements modern Wayland audio pipelines utilizing Pipewire for modern performance and lower latency compared to legacy PulseAudio engines.
 
 | Component | Pacman Package | Description |
 | :--- | :--- | :--- |
@@ -63,7 +63,7 @@ Astraeus implements modern Wayland audio pipelines utilizing Pipewire for modern
 
 ## 🧠 Automation & Scripting Glue
 
-Astraeus integrates custom scripts to link components dynamically. To run these tools, the following core programming runtimes are required:
+Graphite integrates custom scripts to link components dynamically. To run these tools, the following core programming runtimes are required:
 
 *   **`lua`**: The primary programming interface for Hyprland v0.55+. It parses rules, environment blocks, and bindings programmatically, eliminating standard static configurations.
 *   **`python`**: Powers system telemetry daemons, dynamic island timers, and screen-time tracking metrics natively inside Waybar.
@@ -78,7 +78,7 @@ Additionally, the following root-level utility scripts are provided:
 
 ## 🎨 Typographical & Visual Design
 
-Astraeus uses specific typography selections to ensure layout alignments, icon mappings, and readable terminals function without fallback artifacts.
+Graphite uses specific typography selections to ensure layout alignments, icon mappings, and readable terminals function without fallback artifacts.
 
 *   **`ttf-jetbrains-mono-nerd`**: The primary monospaced system font. Used across Kitty, Waybar telemetry readouts, and standard console inputs. Includes thousands of developer icons.
 *   **`ttf-font-awesome`**: Provides graphical vector icon glyphs for core status bar modules.
@@ -177,5 +177,5 @@ To load the newly deployed configs without rebooting:
 ---
 
 <div align="center">
-  <p>For support and community setups, visit the main <a href="./README.md">Astraeus Core Manual</a>.</p>
+  <p>For support and community setups, visit the main <a href="./README.md">Graphite Core Manual</a>.</p>
 </div>

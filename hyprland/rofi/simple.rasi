@@ -13,7 +13,8 @@ configuration {
     display-window:             "";
     drun-display-format:        "{name}";
     window-format:              "{w} · {c} · {t}";
-    matching:                   "fuzzy";
+    matching:                   "normal";
+    sort:                       true;
     sorting-method:             "fzf";
     hover-select:               true;
     me-select-entry:            "";

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# 🌌 Astraeus Hyprland Update System
-# A premium, automated update script for Astraeus configuration deployments.
+# ◈ Graphite Hyprland Update System
+# A premium, automated update script for Graphite configuration deployments.
 # Developed with precision, modern error safety, and truecolor aesthetics.
 # ==============================================================================
 
@@ -41,12 +41,12 @@ debug()   { if [ "$DRY_RUN" = "true" ]; then echo -e "${GRAY}[DRY-RUN] $1${RESET
 show_banner() {
     clear || true
     echo -e "${CYAN}${BOLD}"
-    echo "    █████╗ ███████╗████████╗██████╗  █████╗ ███████╗██╗   ██╗███████╗"
-    echo "   ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██║   ██║██╔════╝"
-    echo "   ███████║███████╗   ██║   ██████╔╝███████║█████╗  ██║   ██║███████╗"
-    echo "   ██╔══██║╚════██║   ██║   ██╔══██╗██╔══██║██╔══╝  ██║   ██║╚════██║"
-    echo "   ██║  ██║███████║   ██║   ██║  ██║██║  ██║███████╗╚██████╔╝███████║"
-    echo "   ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚══════╝"
+    echo "     ██████╗ ██████╗  █████╗ ██████╗ ██╗  ██╗██╗████████╗███████╗"
+    echo "    ██╔════╝ ██╔══██╗██╔══██╗██╔══██╗██║  ██║██║╚══██╔══╝██╔════╝"
+    echo "    ██║  ███╗██████╔╝███████║██████╔╝███████║██║   ██║   █████╗  "
+    echo "    ██║   ██║██╔══██╗██╔══██║██╔═══╝ ██╔══██║██║   ██║   ██╔══╝  "
+    echo "    ╚██████╔╝██║  ██║██║  ██║██║     ██║  ██║██║   ██║   ███████╗"
+    echo "     ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝╚═╝   ╚═╝   ╚══════╝"
     echo -e "             ${MAGENTA}${BOLD}Premium Hyprland Config Updater${RESET} ${GRAY}|${RESET} ${CYAN}v3.0${RESET}"
     echo -e "${GRAY}-----------------------------------------------------------------------${RESET}"
 }
@@ -232,7 +232,7 @@ main() {
     reload_environment
     
     echo -e "\n${GREEN}${BOLD}=======================================================================${RESET}"
-    echo -e "${GREEN}${BOLD}   🌌 Astraeus System Configurations Updated Successfully! 🚀${RESET}"
+    echo -e "${GREEN}${BOLD}   ◈ Graphite System Configurations Updated Successfully! 🚀${RESET}"
     echo -e "${GREEN}${BOLD}=======================================================================${RESET}\n"
 }
 

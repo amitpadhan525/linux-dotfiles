@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌌 Astraeus Hyprland Dotfiles
+# ◈ Graphite Hyprland Dotfiles
 
 **A modern, high-performance, and aesthetic Hyprland (Wayland) desktop environment for Arch Linux.**
 

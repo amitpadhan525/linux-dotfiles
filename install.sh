@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# 🌌 Astraeus Hyprland Installer
+# ◈ Graphite Hyprland Installer
 # A premium, automated deployment script for a high-performance Arch environment.
 # Developed with precision, modern error safety, and truecolor aesthetics.
 # ==============================================================================
@@ -106,7 +106,7 @@ cleanup() {
 
     if [ $exit_code -ne 0 ] && [ "$DRY_RUN" = "false" ]; then
         echo -e "\n"
-        error "Astraeus Deployment interrupted or failed (Exit Code: $exit_code)."
+        error "Graphite Deployment interrupted or failed (Exit Code: $exit_code)."
         error "Check logs or system package manager for errors."
     fi
 }
@@ -117,12 +117,12 @@ trap cleanup EXIT
 show_banner() {
     clear || true
     echo -e "${CYAN}${BOLD}"
-    echo "    █████╗ ███████╗████████╗██████╗  █████╗ ███████╗██╗   ██╗███████╗"
-    echo "   ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██║   ██║██╔════╝"
-    echo "   ███████║███████╗   ██║   ██████╔╝███████║█████╗  ██║   ██║███████╗"
-    echo "   ██╔══██║╚════██║   ██║   ██╔══██╗██╔══██║██╔══╝  ██║   ██║╚════██║"
-    echo "   ██║  ██║███████║   ██║   ██║  ██║██║  ██║███████╗╚██████╔╝███████║"
-    echo "   ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚══════╝"
+    echo "     ██████╗ ██████╗  █████╗ ██████╗ ██╗  ██╗██╗████████╗███████╗"
+    echo "    ██╔════╝ ██╔══██╗██╔══██╗██╔══██╗██║  ██║██║╚══██╔══╝██╔════╝"
+    echo "    ██║  ███╗██████╔╝███████║██████╔╝███████║██║   ██║   █████╗  "
+    echo "    ██║   ██║██╔══██╗██╔══██║██╔═══╝ ██╔══██║██║   ██║   ██╔══╝  "
+    echo "    ╚██████╔╝██║  ██║██║  ██║██║     ██║  ██║██║   ██║   ███████╗"
+    echo "     ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝╚═╝   ╚═╝   ╚══════╝"
     echo -e "             ${MAGENTA}${BOLD}Premium Hyprland Deployment System${RESET} ${GRAY}|${RESET} ${CYAN}v3.0${RESET}"
     echo -e "${GRAY}-----------------------------------------------------------------------${RESET}"
 }
@@ -365,7 +365,7 @@ deploy_configs() {
                         rm "$target"
                     fi
                 else
-                    local archive_file="astraeus_backup_${mod//\//_}_$(date +%Y%m%d_%H%M%S).tar.gz"
+                    local archive_file="graphite_backup_${mod//\//_}_$(date +%Y%m%d_%H%M%S).tar.gz"
                     info "Creating secure archive: ${target#$HOME/} -> $archive_file"
                     if [ "$DRY_RUN" = "false" ]; then
                         tar -czf "$BACKUP_DIR/$archive_file" -C "$CONFIG_DIR" "$mod"
@@ -443,7 +443,7 @@ deploy_configs() {
         fi
         
         if [ "$SKIP_BACKUP" = "false" ] && [ -f "$target" ] && [ ! -L "$target" ]; then
-            local archive_file="astraeus_backup_${target_name#.}_$(date +%Y%m%d_%H%M%S).tar.gz"
+            local archive_file="graphite_backup_${target_name#.}_$(date +%Y%m%d_%H%M%S).tar.gz"
             info "Archiving existing home file: $target_name -> $archive_file"
             if [ "$DRY_RUN" = "false" ]; then
                 tar -czf "$BACKUP_DIR/$archive_file" -C "$HOME" "$target_name"
@@ -536,7 +536,7 @@ main() {
     
     # Complete
     echo -e "\n${GREEN}${BOLD}=======================================================================${RESET}"
-    echo -e "${GREEN}${BOLD}   🌌 Astraeus Deployment Completed Successfully! 🚀${RESET}"
+    echo -e "${GREEN}${BOLD}   ◈ Graphite Deployment Completed Successfully! 🚀${RESET}"
     echo -e "${GREEN}${BOLD}=======================================================================${RESET}"
     
     echo -e "\n${BOLD}Post-Installation Guide & Operations:${RESET}"

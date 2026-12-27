@@ -124,7 +124,7 @@ jobs:
           sha256sum "linux-dotfiles-${TAG}.zip" "linux-dotfiles-${TAG}.tar.gz" > "checksums.txt"
           cd ..
 
-          echo "## 🌌 Astraeus Hyprland Release ${TAG}" > RELEASE_NOTES.md
+          echo "## ◈ Graphite Hyprland Release ${TAG}" > RELEASE_NOTES.md
           echo "" >> RELEASE_NOTES.md
           echo "Automated release tested and published via CI/CD pipeline." >> RELEASE_NOTES.md
           echo "" >> RELEASE_NOTES.md

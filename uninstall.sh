@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# 🌌 Astraeus Hyprland Uninstaller / Rollback System
+# ◈ Graphite Hyprland Uninstaller / Rollback System
 # Cleanly remove deployed symlinks and optionally restore backups.
 # Developed with precision, modern error safety, and truecolor aesthetics.
 # ==============================================================================
@@ -44,12 +44,12 @@ debug()   { if [ "$DRY_RUN" = "true" ]; then echo -e "${GRAY}[DRY-RUN] $1${RESET
 show_banner() {
     clear || true
     echo -e "${CYAN}${BOLD}"
-    echo "    █████╗ ███████╗████████╗██████╗  █████╗ ███████╗██╗   ██╗███████╗"
-    echo "   ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██║   ██║██╔════╝"
-    echo "   ███████║███████╗   ██║   ██████╔╝███████║█████╗  ██║   ██║███████╗"
-    echo "   ██╔══██║╚════██║   ██║   ██╔══██╗██╔══██║██╔══╝  ██║   ██║╚════██║"
-    echo "   ██║  ██║███████║   ██║   ██║  ██║██║  ██║███████╗╚██████╔╝███████║"
-    echo "   ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚══════╝"
+    echo "     ██████╗ ██████╗  █████╗ ██████╗ ██╗  ██╗██╗████████╗███████╗"
+    echo "    ██╔════╝ ██╔══██╗██╔══██╗██╔══██╗██║  ██║██║╚══██╔══╝██╔════╝"
+    echo "    ██║  ███╗██████╔╝███████║██████╔╝███████║██║   ██║   █████╗  "
+    echo "    ██║   ██║██╔══██╗██╔══██║██╔═══╝ ██╔══██║██║   ██║   ██╔══╝  "
+    echo "    ╚██████╔╝██║  ██║██║  ██║██║     ██║  ██║██║   ██║   ███████╗"
+    echo "     ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝╚═╝   ╚═╝   ╚══════╝"
     echo -e "            ${MAGENTA}${BOLD}Hyprland Uninstaller & Rollback Tool${RESET} ${GRAY}|${RESET} ${CYAN}v3.0${RESET}"
     echo -e "${GRAY}-----------------------------------------------------------------------${RESET}"
 }
@@ -142,7 +142,7 @@ restore_backups() {
     for mod in "${config_modules[@]}"; do
         # Find latest backup archive matching this module
         local latest_backup
-        latest_backup="$(find "$BACKUP_DIR" -maxdepth 1 -name "astraeus_backup_${mod}_*.tar.gz" 2>/dev/null | sort -r | head -n 1 || true)"
+        latest_backup="$(find "$BACKUP_DIR" -maxdepth 1 -name "graphite_backup_${mod}_*.tar.gz" 2>/dev/null | sort -r | head -n 1 || true)"
 
         if [ -n "$latest_backup" ] && [ -f "$latest_backup" ]; then
             info "Restoring: $(basename "$latest_backup")"
@@ -221,7 +221,7 @@ main() {
     purge_backups
 
     echo -e "\n${GREEN}${BOLD}=======================================================================${RESET}"
-    echo -e "${GREEN}${BOLD}   🌌 Astraeus Dotfiles Uninstalled Successfully!${RESET}"
+    echo -e "${GREEN}${BOLD}   ◈ Graphite Dotfiles Uninstalled Successfully!${RESET}"
     echo -e "${GREEN}${BOLD}=======================================================================${RESET}\n"
 }
 

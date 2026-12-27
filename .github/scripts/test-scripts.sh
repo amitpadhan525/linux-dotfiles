@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# 🧪 Automated Test Suite for Astraeus Install & Update Scripts
+# 🧪 Automated Test Suite for Graphite Install & Update Scripts
 # ==============================================================================
 set -euo pipefail
 IFS=$'\n\t'
@@ -21,7 +21,7 @@ log_error()   { echo -e "${RED}[x] $1${RESET}"; }
 header()      { echo -e "\n${MAGENTA}─── $1 ───${RESET}\n"; }
 
 echo -e "\n======================================================="
-echo -e "  🧪 Astraeus Deployment & Updater Functional Tests"
+echo -e "  🧪 Graphite Deployment & Updater Functional Tests"
 echo -e "=======================================================\n"
 
 # 1. Test CLI Help Flags
@@ -46,7 +46,7 @@ log_success "./update.sh -d -y -f executed successfully."
 
 # 3. Test Config Deployment in an Isolated Environment
 header "3. Functional Config Deployment in Isolated HOME"
-TEST_HOME="$(mktemp -d -t astraeus-test-home-XXXXXX)"
+TEST_HOME="$(mktemp -d -t graphite-test-home-XXXXXX)"
 export HOME="$TEST_HOME"
 trap 'rm -rf "$TEST_HOME"' EXIT
 

@@ -17,7 +17,7 @@
 
 <br/>
 
-![Hyprland Desktop Preview](assets/preview.png)
+![Graphite Hyprland Desktop Preview](assets/preview.gif)
 
 </div>
 
